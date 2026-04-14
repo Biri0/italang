@@ -1,0 +1,40 @@
+// Esempio cicli e array
+variabile numeri = [1, 2, 3, 4, 5];
+stampa("Array: " + numeri);
+stampa("Lunghezza: " + numeri.length);
+
+// Ciclo while
+variabile i = 0;
+mentre (i < numeri.length) {
+  stampa("Elemento " + i + ": " + numeri[i]);
+  i = i + 1;
+}
+
+// Somma con ciclo
+variabile somma = 0;
+variabile j = 0;
+mentre (j < numeri.length) {
+  somma = somma + numeri[j];
+  j = j + 1;
+}
+stampa("Somma: " + somma);
+
+// For-like con while
+variabile contatore = 0;
+mentre (contatore < 3) {
+  stampa("Iterazione " + contatore);
+  contatore = contatore + 1;
+}
+
+// Try-catch
+prova {
+  stampa("Tutto ok!");
+  variabile err = "_errore_test";
+  se (err == "errore") {
+    annulla;
+  }
+} cattura (e) {
+  stampa("Catturato: " + e);
+} infine {
+  stampa("Blocco finally eseguito.");
+}

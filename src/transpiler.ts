@@ -1,4 +1,4 @@
-import { ASTNode, Program, VariableDeclaration, FunctionDeclaration, ClassDeclaration, IfStatement, WhileStatement, ForStatement, ReturnStatement, BreakStatement, ContinueStatement, ExpressionStatement, BinaryExpression, UnaryExpression, CallExpression, MemberExpression, Identifier, Literal, TryStatement, ImportStatement } from "./parser";
+import { ASTNode, Program, VariableDeclaration, FunctionDeclaration, ClassDeclaration, IfStatement, WhileStatement, ForStatement, ReturnStatement, BreakStatement, ContinueStatement, ExpressionStatement, BinaryExpression, UnaryExpression, CallExpression, MemberExpression, Identifier, Literal, TryStatement, ImportStatement, ArrayExpression } from "./parser";
 
 export class Transpiler {
   private indent = 0;
@@ -85,6 +85,9 @@ export class Transpiler {
             value = ` = new ${name}(${args})`;
           }
         }
+      }
+      if (node.value.type === "ArrayExpression") {
+        value = " = " + this.transpileArrayExpression(node.value as ArrayExpression);
       }
     }
     return `${node.kind} ${node.name}${value};`;
@@ -198,6 +201,8 @@ private transpileClassDeclaration(node: ClassDeclaration): string {
         return (node as Identifier).name;
       case "Literal":
         return this.transpileLiteral(node as Literal);
+      case "ArrayExpression":
+        return this.transpileArrayExpression(node as ArrayExpression);
       default:
         return "";
     }
@@ -251,6 +256,11 @@ private transpileCallExpression(node: CallExpression): string {
   private transpileMemberExpression(node: MemberExpression): string {
     const obj = this.transpileExpression(node.object);
     return `${obj}.${node.property}`;
+  }
+
+  private transpileArrayExpression(node: ArrayExpression): string {
+    const elements = node.elements.map(e => this.transpileExpression(e)).join(", ");
+    return `[${elements}]`;
   }
 
   private transpileLiteral(node: Literal): string {

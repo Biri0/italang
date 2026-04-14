@@ -1,0 +1,31 @@
+// Esempio classi
+classe Animale {
+  funzione __init__(nome, verso) {
+    this.nome = nome;
+    this.verso = verso;
+  }
+
+  funzione parla() {
+    stampa(this.nome + " dice: " + this.verso + "!");
+  }
+}
+
+classe Persona {
+  funzione __init__(nome, eta) {
+    this.nome = nome;
+    this.eta = eta;
+  }
+
+  funzione saluta() {
+    stampa("Ciao, sono " + this.nome + " e ho " + this.eta + " anni.");
+  }
+}
+
+variabile cane = Animale("Fido", "bau");
+variabile gatto = Animale("Micio", "miao");
+
+cane.parla();
+gatto.parla();
+
+variabile mario = Persona("Mario", 30);
+mario.saluta();

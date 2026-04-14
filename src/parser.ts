@@ -18,6 +18,7 @@ export type ASTNode =
   | MemberExpression
   | Identifier
   | Literal
+  | ArrayExpression
   | TryStatement
   | ImportStatement;
 
@@ -118,6 +119,11 @@ export interface Identifier {
 export interface Literal {
   type: "Literal";
   value: string | number | boolean | null;
+}
+
+export interface ArrayExpression {
+  type: "ArrayExpression";
+  elements: ASTNode[];
 }
 
 export interface TryStatement {
@@ -641,6 +647,20 @@ export class Parser {
       const expr = this.parseExpression();
       this.expect(TokenType.PUNCTUATOR, ")");
       return expr;
+    }
+
+    if (token.type === TokenType.PUNCTUATOR && token.value === "[") {
+      this.advance();
+      const elements: ASTNode[] = [];
+      if (this.peek().type !== TokenType.PUNCTUATOR || this.peek().value !== "]") {
+        elements.push(this.parseExpression());
+        while (this.peek().type === TokenType.PUNCTUATOR && this.peek().value === ",") {
+          this.advance();
+          elements.push(this.parseExpression());
+        }
+      }
+      this.expect(TokenType.PUNCTUATOR, "]");
+      return { type: "ArrayExpression", elements };
     }
 
     throw new Error(`Unexpected token: ${token.type} '${token.value}' at line ${token.line}`);

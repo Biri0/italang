@@ -1,0 +1,14 @@
+// Esempio base: Hello World
+costante nome = "Luca";
+variabile eta = 25;
+
+stampa("Ciao, " + nome + "!");
+stampa("Hai " + eta + " anni.");
+
+se (eta >= 18) {
+  stampa("Sei maggiorenne.");
+} altrimenti {
+  stampa("Sei minorenne.");
+}
+
+stampa("Programma terminato!");

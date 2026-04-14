@@ -1,0 +1,25 @@
+// Esempio funzioni
+funzione somma(a, b) {
+  ritorna a + b;
+}
+
+funzione greeting(name) {
+  stampa("Ciao, " + name + "!");
+  ritorna vero;
+}
+
+variabile risultato = somma(5, 3);
+stampa("5 + 3 = " + risultato);
+
+variabile ok = greeting("Mario");
+stampa("Risultato: " + ok);
+
+// Funzione ricorsiva
+funzione fattoriale(n) {
+  se (n <= 1) {
+    ritorna 1;
+  }
+  ritorna n * fattoriale(n - 1);
+}
+
+stampa("5! = " + fattoriale(5));
