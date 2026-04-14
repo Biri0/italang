@@ -261,3 +261,7 @@ private transpileCallExpression(node: CallExpression): string {
     return String(node.value);
   }
 }
+
+export function transpile(ast: Program): string {
+  return new Transpiler().transpile(ast);
+}
