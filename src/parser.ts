@@ -20,7 +20,8 @@ export type ASTNode =
   | Literal
   | ArrayExpression
   | TryStatement
-  | ImportStatement;
+  | ImportStatement
+  | ThrowStatement;
 
 export interface Program {
   type: "Program";
@@ -141,6 +142,11 @@ export interface ImportStatement {
   namedImports: string[];
 }
 
+export interface ThrowStatement {
+  type: "ThrowStatement";
+  value: ASTNode;
+}
+
 const KEYWORD_MAP: Record<string, string> = {
   se: "if",
   altrimenti: "else",
@@ -238,6 +244,9 @@ export class Parser {
           return this.parseTryStatement();
         case "importa":
           return this.parseImportStatement();
+        case "lancia":
+        case "throw":
+          return this.parseThrowStatement();
       }
     }
 
@@ -402,6 +411,13 @@ export class Parser {
     }
     this.expect(TokenType.PUNCTUATOR, ";");
     return { type: "ReturnStatement", value };
+  }
+
+  private parseThrowStatement(): ThrowStatement {
+    this.advance();
+    const value = this.parseExpression();
+    this.expect(TokenType.PUNCTUATOR, ";");
+    return { type: "ThrowStatement", value };
   }
 
   private parseTryStatement(): TryStatement {

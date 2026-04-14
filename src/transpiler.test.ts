@@ -80,4 +80,24 @@ describe("Transpiler", () => {
     `);
     expect(result).toContain("new Foo('bar')");
   });
+
+  test("escapes single quotes in strings", () => {
+    const result = parseAndTranspile("costante a = \"l president's\";");
+    expect(result).toContain("l president\\'s");
+  });
+
+  test("escapes double quotes in strings", () => {
+    const result = parseAndTranspile("costante a = \"say \\\"hi\\\"\";");
+    expect(result).toContain('say \\"hi\\"');
+  });
+
+  test("uses backticks for strings with both quotes", () => {
+    const result = parseAndTranspile("costante a = \"test's and \\\"quotes\\\"\";");
+    expect(result).toContain("`");
+  });
+
+  test("escapes backticks in strings", () => {
+    const result = parseAndTranspile("costante a = \"test `code` here\";");
+    expect(result).toContain("\\`");
+  });
 });

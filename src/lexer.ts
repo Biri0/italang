@@ -42,6 +42,8 @@ const KEYWORDS = new Set([
   "importa",
   "esporta",
   "da",
+  "lancia",
+  "throw",
 ]);
 
 const OPERATORS = new Set([

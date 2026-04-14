@@ -1,4 +1,4 @@
-import { ASTNode, Program, VariableDeclaration, FunctionDeclaration, ClassDeclaration, IfStatement, WhileStatement, ForStatement, ReturnStatement, BreakStatement, ContinueStatement, ExpressionStatement, BinaryExpression, UnaryExpression, CallExpression, MemberExpression, Identifier, Literal, TryStatement, ImportStatement, ArrayExpression } from "./parser";
+import { ASTNode, Program, VariableDeclaration, FunctionDeclaration, ClassDeclaration, IfStatement, WhileStatement, ForStatement, ReturnStatement, BreakStatement, ContinueStatement, ExpressionStatement, BinaryExpression, UnaryExpression, CallExpression, MemberExpression, Identifier, Literal, TryStatement, ImportStatement, ArrayExpression, ThrowStatement } from "./parser";
 
 export class Transpiler {
   private indent = 0;
@@ -51,6 +51,9 @@ export class Transpiler {
 
       case "ReturnStatement":
         return this.transpileReturnStatement(node as ReturnStatement);
+
+      case "ThrowStatement":
+        return this.transpileThrowStatement(node as ThrowStatement);
 
       case "BreakStatement":
         return "break;";
@@ -153,6 +156,11 @@ private transpileClassDeclaration(node: ClassDeclaration): string {
   private transpileReturnStatement(node: ReturnStatement): string {
     const value = node.value ? this.transpileNode(node.value) : "";
     return `return${value ? ` ${value}` : ""};`;
+  }
+
+  private transpileThrowStatement(node: ThrowStatement): string {
+    const value = this.transpileNode(node.value);
+    return `throw ${value};`;
   }
 
   private transpileTryStatement(node: TryStatement): string {
@@ -266,7 +274,26 @@ private transpileCallExpression(node: CallExpression): string {
   private transpileLiteral(node: Literal): string {
     if (node.value === null) return "null";
     if (node.value === undefined) return "undefined";
-    if (typeof node.value === "string") return `'${node.value}'`;
+    if (typeof node.value === "string") {
+      const str = node.value;
+      const hasSingleQuote = str.includes("'");
+      const hasDoubleQuote = str.includes('"');
+      const hasBacktick = str.includes("`");
+
+      if (hasBacktick) {
+        return "`" + str.replace(/`/g, "\\`") + "`";
+      }
+      if (hasSingleQuote && hasDoubleQuote) {
+        return "`" + str.replace(/`/g, "\\`") + "`";
+      }
+      if (hasSingleQuote) {
+        return "'" + str.replace(/'/g, "\\'") + "'";
+      }
+      if (hasDoubleQuote) {
+        return '"' + str.replace(/"/g, '\\"') + '"';
+      }
+      return "'" + str + "'";
+    }
     if (typeof node.value === "boolean") return node.value ? "true" : "false";
     return String(node.value);
   }

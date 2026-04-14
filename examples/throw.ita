@@ -1,0 +1,12 @@
+// Test throw
+funzione testLancia() {
+  lancia "Questo e' un errore!";
+}
+
+prova {
+  testLancia();
+} cattura (e) {
+  stampa("Catturato: " + e);
+}
+
+stampa("Programma terminato!");
