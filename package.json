@@ -1,7 +1,14 @@
 {
   "name": "italang",
+  "version": "1.0.0",
   "module": "index.ts",
   "type": "module",
+  "bin": {
+    "italang": "src/cli.ts"
+  },
+  "exports": {
+    ".": "./index.ts"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
